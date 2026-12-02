@@ -1,0 +1,90 @@
+== Test 2023-10-31  (n=640,285, gerçek churn %55.8) ==
+                         AUC  PR_AUC  lift_ilk10  logloss   brier  ort_tahmin
+model                                                                        
+kural_recency         0.7330  0.7568      1.5082      NaN     NaN         NaN
+kural_esik_orani      0.6877  0.7235      1.4082      NaN     NaN         NaN
+bgnbd                 0.7937  0.8216      1.6500   0.5513  0.1856      0.5212
+lojistik              0.7887  0.8218      1.6544   0.5525  0.1861      0.5432
+lgbm                  0.8003  0.8313      1.6711   0.5383  0.1808      0.5588
+lgbm_bg               0.8023  0.8328      1.6709   0.5373  0.1803      0.5765
+lgbm_bg_marka_basina  0.7965  0.8278      1.6616   0.5451  0.1830      0.5677
+
+== Test 2024-04-30  (n=652,242, gerçek churn %56.9) ==
+                         AUC  PR_AUC  lift_ilk10  logloss   brier  ort_tahmin
+model                                                                        
+kural_recency         0.7298  0.7635      1.4943      NaN     NaN         NaN
+kural_esik_orani      0.6862  0.7300      1.3825      NaN     NaN         NaN
+bgnbd                 0.7888  0.8251      1.6291   0.5566  0.1879      0.5176
+lojistik              0.7819  0.8238      1.6314   0.5589  0.1888      0.5404
+lgbm                  0.7944  0.8331      1.6453   0.5437  0.1831      0.5509
+lgbm_bg               0.7969  0.8347      1.6450   0.5406  0.1818      0.5700
+lgbm_bg_marka_basina  0.7907  0.8294      1.6366   0.5496  0.1850      0.5599
+
+== Test 2024-10-31  (n=667,858, gerçek churn %56.2) ==
+                         AUC  PR_AUC  lift_ilk10  logloss   brier  ort_tahmin
+model                                                                        
+kural_recency         0.7297  0.7563      1.4958      NaN     NaN         NaN
+kural_esik_orani      0.6803  0.7153      1.3644      NaN     NaN         NaN
+bgnbd                 0.7930  0.8232      1.6456   0.5494  0.1849      0.5324
+lojistik              0.7837  0.8206      1.6488   0.5566  0.1880      0.5456
+lgbm                  0.7962  0.8292      1.6582   0.5419  0.1823      0.5592
+lgbm_bg               0.7991  0.8313      1.6578   0.5404  0.1816      0.5829
+lgbm_bg_marka_basina  0.7928  0.8261      1.6497   0.5481  0.1844      0.5709
+
+== 2024-10-31: marka × sipariş grubu AUC ==
+brand group      n  churn  kural_esik_orani  bgnbd  lgbm_bg
+  ATL     1  40010  0.710             0.671  0.671    0.672
+  ATL   10+  26013  0.378             0.786  0.805    0.802
+  ATL   2-3  30171  0.457             0.665  0.676    0.687
+  ATL   4-9  41944  0.409             0.705  0.720    0.723
+  AUR     1  68054  0.690             0.671  0.671    0.676
+  AUR   10+  77554  0.376             0.798  0.822    0.818
+  AUR   2-3  54980  0.446             0.673  0.690    0.701
+  AUR   4-9  86239  0.405             0.708  0.728    0.728
+  RIV     1 124706  0.850             0.661  0.661    0.672
+  RIV   10+  22766  0.508             0.819  0.835    0.834
+  RIV   2-3  47995  0.582             0.691  0.704    0.722
+  RIV   4-9  47426  0.528             0.742  0.756    0.762
+
+== 2024-10-31: kalibrasyon (lgbm_bg, tahmin ondalıkları) ==
+         ort_tahmin  gercek      n
+ondalik                           
+1             0.136   0.134  66786
+2             0.255   0.259  66786
+3             0.349   0.349  66786
+4             0.448   0.437  66785
+5             0.553   0.525  66786
+6             0.659   0.614  66786
+7             0.756   0.704  66785
+8             0.835   0.797  66786
+9             0.893   0.868  66786
+10            0.944   0.932  66786
+
+== 2024-10-31: marka bazında kalibrasyon ==
+       gercek  lgbm_bg  bgnbd
+brand                        
+ATL     0.501    0.519  0.470
+AUR     0.473    0.498  0.446
+RIV     0.702    0.719  0.670
+
+== Özellik önemi (lgbm_bg, gain payı, ilk 20) ==
+bg_p_churn           0.641
+recency_over_gap     0.053
+registration_days    0.035
+n_active_months      0.027
+bg_exp_12m           0.025
+first_category       0.016
+gap_last_days        0.016
+recency_days         0.015
+age                  0.014
+gap_mean_days        0.011
+tenure_days          0.011
+city                 0.011
+gap_std_days         0.009
+bg_p_alive           0.008
+any_optin            0.008
+avg_order_real       0.008
+avg_campaign_disc    0.007
+online_share         0.007
+net_real_total       0.007
+birth_month          0.006

@@ -1,0 +1,82 @@
+== Ekonomi varsayımları: Economics(save_rate=0.1, margin=0.55, discount=0.15, redeem_if_stay=0.5, contact_cost=10.0) ==
+Popülasyon 2024-10-31: 667,858 aktif müşteri–marka, gerçek churn %56.2
+
+== Aynı bütçeyle stratejiler (gerçekleşen kazanç, milyon reel TL) ==
+butce            10000   25000   50000   100000
+strateji                                       
+beklenen_kazanc   74.77  108.11  134.94  159.68
+deger             14.69   18.59   18.07    6.71
+rastgele          -0.40   -0.95   -2.17   -5.98
+risk              33.07   48.21   62.13   84.44
+risk_x_deger      63.49   85.16   95.11   88.54
+
+-- hedef listedeki gerçek churn oranı --
+butce            10000   25000   50000   100000
+strateji                                       
+beklenen_kazanc   0.748   0.723   0.716   0.724
+deger             0.240   0.271   0.305   0.349
+rastgele          0.567   0.567   0.564   0.562
+risk              0.972   0.957   0.940   0.916
+risk_x_deger      0.689   0.640   0.604   0.568
+
+-- hedef listedeki ortalama müşteri değeri (12 ay, reel TL) --
+butce              10000     25000     50000     100000
+strateji                                               
+beklenen_kazanc  278095.0  184437.0  131172.0   87850.0
+deger            545872.0  358462.0  255681.0  175667.0
+rastgele          40102.0   41967.0   41894.0   43168.0
+risk              68317.0   41971.0   28872.0   21726.0
+risk_x_deger     371455.0  250470.0  188400.0  140906.0
+
+== Bütçe sınırı yoksa: beklenen kazancı pozitif olan herkes ==
+hedeflenen 336,880 kişi (%50.4), gerçekleşen kazanç 181.1 milyon TL; herkese gönderilseydi -32.0 milyon TL
+
+EV sıralamasıyla en kârlı liste boyu: 307,151 kişi → 181.4 milyon TL
+
+== EV ile seçilen ilk 50.000 kişinin profili ==
+-- marka --
+brand
+AUR    0.726
+ATL    0.184
+RIV    0.090
+-- segment (liste içi pay / popülasyon payı) --
+             liste  populasyon
+segment                       
+mass         0.593       0.855
+massclusive  0.366       0.135
+exclusive    0.040       0.010
+-- sipariş grubu --
+       liste  populasyon
+group                   
+10+    0.559       0.189
+4-9    0.214       0.263
+1      0.199       0.349
+2-3    0.028       0.199
+-- ortalama risk 0.76 (popülasyon 0.57), ortalama değer 131,172 TL (popülasyon 42,756 TL)
+
+== Risk × değer: ortalama beklenen kazanç (TL / kişi) ==
+deger_dilim  en düşük  düşük   orta  yüksek  en yüksek
+risk_dilim                                            
+0-20           -168.0 -319.0 -525.0  -839.0    -1501.0
+20-40          -120.0 -239.0 -446.0  -784.0     -782.0
+40-60           -57.0 -115.0 -209.0  -353.0      260.0
+60-80            10.0   53.0  141.0   369.0     2027.0
+80-100           60.0  205.0  475.0  1121.0     5280.0
+
+-- kişi sayısı --
+deger_dilim  en düşük  düşük   orta  yüksek  en yüksek
+risk_dilim                                            
+0-20              849   2843   7972   15372      39909
+20-40            8662  21267  33514   40957      40302
+40-60           18361  26863  30614   31112      21766
+60-80           36981  34181  28995   24908      16475
+80-100          68719  48417  32477   21222      15120
+
+== Duyarlılık: varsayımlar değişirse en kârlı liste (EV sıralaması vs aynı boyda risk sıralaması) ==
+ kurtarma  indirim  liste_boyu  ev_kazanc_mTL  risk_siralamasi_ayni_boy_mTL
+     0.05      0.1      275649          82.68                         72.31
+     0.05      0.2      106815          43.87                         32.74
+     0.10      0.1      455810         258.41                        233.82
+     0.10      0.2      217559         136.09                        110.19
+     0.20      0.1      597595         729.41                        704.11
+     0.20      0.2      397589         420.28                        360.08

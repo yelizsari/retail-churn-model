@@ -1,0 +1,102 @@
+== A/B test tasarımı: kontrol churn oranı %54.8, α=0,05, güç=%80 ==
+tespit_edilecek_dusus  kol_basina_kisi
+             0.5 puan           155650
+             1.0 puan            38945
+             2.0 puan             9750
+             5.0 puan             1563
+
+== Deney 2022-10-31: 607,892 kişi, %50 teklif ==
+kontrol churn %54.80 · teklif churn %49.37
+ölçülen etki: 5.43 puan düşüş (%95 GA 5.18 – 5.68); gerçek ortalama etki 5.48 puan
+
+== Alt gruplarda etki (puan; gözlenebilir değişkenlerle) ==
+-- iletişim izni --
+ grup      n  olculen_etki  ga_alt  ga_ust  gercek_etki
+False 107906         -0.04   -0.62    0.54         0.00
+ True 499986          6.61    6.33    6.88         6.66
+
+-- indirimli alım payı --
+  grup      n  olculen_etki  ga_alt  ga_ust  gercek_etki
+  <%10 319273          5.80    5.46    6.14         5.65
+%10-40 169685          3.81    3.35    4.28         4.01
+  >%40 118934          6.79    6.24    7.35         7.11
+
+-- segment --
+       grup      n  olculen_etki  ga_alt  ga_ust  gercek_etki
+  exclusive   5025          1.44   -1.07    3.95         3.47
+       mass 527201          5.68    5.41    5.95         5.69
+massclusive  75666          4.22    3.54    4.90         4.11
+
+-- BG/NBD riski --
+  grup      n  olculen_etki  ga_alt  ga_ust  gercek_etki
+ düşük 220883          3.54    3.18    3.90         3.44
+  orta 255154          6.40    6.02    6.78         6.49
+yüksek 131855          6.85    6.45    7.24         6.94
+
+== 2024-10-31: hedefleme stratejileri, gerçek uplift'e göre ==
+-- beklenen kurtarılan müşteri sayısı --
+butce                                 25000   50000    100000
+strateji                                                     
+rastgele                              1425.0  2824.0   5613.0
+risk                                   746.0  1857.0   4933.0
+beklenen_kazanc (sabit %10 kurtarma)  1128.0  2249.0   4799.0
+beklenen_kazanc, yalnızca izinli      1392.0  2858.0   6384.0
+uplift                                4224.0  7227.0  12209.0
+uplift ile kazanç (p × ŝ × değer)     1420.0  3117.0   7175.0
+kahin (gerçek kazanç)                 4784.0  9116.0  17208.0
+
+-- gerçekleşen kazanç (milyon reel TL) --
+butce                                 25000   50000   100000
+strateji                                                    
+rastgele                                3.93    7.21   13.31
+risk                                   20.14   27.14   39.41
+beklenen_kazanc (sabit %10 kurtarma)   78.75  100.52  124.43
+beklenen_kazanc, yalnızca izinli       85.75  108.45  132.89
+uplift                                 16.41   32.37   53.56
+uplift ile kazanç (p × ŝ × değer)      74.81   96.82  119.85
+kahin (gerçek kazanç)                 258.68  333.61  404.59
+
+-- listedeki gerçek churn oranı --
+butce                                 25000   50000   100000
+strateji                                                    
+rastgele                               0.567   0.564   0.562
+risk                                   0.957   0.940   0.916
+beklenen_kazanc (sabit %10 kurtarma)   0.723   0.716   0.724
+beklenen_kazanc, yalnızca izinli       0.711   0.706   0.718
+uplift                                 0.730   0.680   0.643
+uplift ile kazanç (p × ŝ × değer)      0.490   0.513   0.565
+kahin (gerçek kazanç)                  1.000   1.000   1.000
+
+-- listede iletişim izni olan payı (izin yoksa mesaj ulaşmaz) --
+butce                                 25000   50000   100000
+strateji                                                    
+rastgele                               0.827   0.827   0.828
+risk                                   0.569   0.622   0.714
+beklenen_kazanc (sabit %10 kurtarma)   0.810   0.799   0.790
+beklenen_kazanc, yalnızca izinli       1.000   1.000   1.000
+uplift                                 0.999   0.997   0.993
+uplift ile kazanç (p × ŝ × değer)      0.953   0.952   0.957
+kahin (gerçek kazanç)                  1.000   1.000   1.000
+
+== Uplift tahmini dilimleri (10 = en yüksek tahmin): gerçek ortalama uplift ==
+       tahmin  gercek   risk   izin  indirim_payi
+dilim                                            
+1      -0.033   0.018  0.503  0.425         0.174
+2       0.001   0.020  0.535  0.526         0.193
+3       0.016   0.027  0.482  0.691         0.185
+4       0.031   0.038  0.473  0.850         0.186
+5       0.044   0.046  0.530  0.920         0.200
+6       0.057   0.055  0.596  0.951         0.225
+7       0.069   0.062  0.644  0.968         0.232
+8       0.083   0.072  0.642  0.978         0.240
+9       0.105   0.091  0.618  0.985         0.238
+10      0.163   0.135  0.679  0.996         0.259
+
+sıra korelasyonu (tahmin vs gerçek uplift): 0.385; risk vs gerçek uplift: 0.273
+
+== İlk 50.000 kişinin bileşimi ==
+                                populasyon  risk_listesi  uplift_listesi
+tip                                                                     
+zaten gelecek (churn yok)            0.438         0.060           0.320
+kayıp dava (churn, s<%15)            0.425         0.913           0.232
+ikna edilebilir (churn, s≥%15)       0.137         0.027           0.448

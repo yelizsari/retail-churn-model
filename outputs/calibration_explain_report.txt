@@ -1,0 +1,197 @@
+== Kalibrasyon (lgbm_bg; kalibratör 2022-10 doğrulama setiyle öğrenildi) ==
+ECE = dilimlerde |tahmin − gerçek| ortalaması (n ağırlıklı); max_sapma = en kötü dilim
+
+-- test 2023-10-31 --
+          logloss   brier     ECE  max_sapma  ort_tahmin  gercek
+ham        0.5373  0.1803  0.0189     0.0441      0.5765  0.5582
+platt      0.5361  0.1799  0.0104     0.0261      0.5639  0.5582
+izotonik   0.5363  0.1799  0.0102     0.0272      0.5639  0.5582
+
+-- test 2024-04-30 --
+          logloss   brier     ECE  max_sapma  ort_tahmin  gercek
+ham        0.5406  0.1818  0.0176     0.0285      0.5700  0.5688
+platt      0.5405  0.1818  0.0162     0.0362      0.5575  0.5688
+izotonik   0.5406  0.1819  0.0174     0.0424      0.5575  0.5688
+
+-- test 2024-10-31 --
+          logloss   brier     ECE  max_sapma  ort_tahmin  gercek
+ham        0.5404  0.1816  0.0218     0.0518      0.5829  0.5619
+platt      0.5389  0.1811  0.0139     0.0340      0.5702  0.5619
+izotonik   0.5392  0.1812  0.0147     0.0347      0.5702  0.5619
+
+== 2024-10-31: dilim tablosu (ham vs Platt) ==
+         ham  platt  gercek      n
+dilim                             
+1      0.136  0.133   0.134  66786
+2      0.255  0.248   0.259  66786
+3      0.349  0.338   0.349  66786
+4      0.448  0.432   0.437  66785
+5      0.553  0.536   0.525  66786
+6      0.659  0.641   0.614  66786
+7      0.756  0.738   0.704  66785
+8      0.835  0.819   0.797  66786
+9      0.893  0.881   0.868  66786
+10     0.944  0.936   0.932  66786
+
+== 2024-10-31: marka bazında ortalama ==
+       churn  p_ham  p_platt  p_izotonik
+brand                                   
+ATL    0.501  0.519    0.506       0.506
+AUR    0.473  0.498    0.485       0.485
+RIV    0.702  0.719    0.706       0.707
+
+== Genel önem: ortalama |SHAP| (log-odds), ilk 20 ==
+                                             aciklama  ort_abs_shap
+bg_p_churn                     BG/NBD churn olasılığı         0.820
+n_active_months           alışveriş yapılan ay sayısı         0.183
+registration_days                  üyelikten beri gün         0.162
+recency_over_gap     kendi ritmine göre gecikme (kat)         0.115
+tenure_days                      ilk alımdan beri gün         0.115
+bg_exp_12m               BG/NBD 12 ayda beklenen alım         0.105
+any_optin                               iletişim izni         0.096
+recency_days               son alımdan beri geçen gün         0.095
+gap_last_days                  son iki alım arası gün         0.059
+first_category                    ilk alınan kategori         0.051
+age                                               yaş         0.047
+bg_p_alive                BG/NBD aktif olma olasılığı         0.037
+gap_std_days          alım aralığı düzensizliği (gün)         0.037
+return_order_share           iade edilen sipariş payı         0.032
+city_has_store                    şehrinde mağaza var         0.029
+online_share                      online sipariş payı         0.025
+return_amount_share            iade edilen tutar payı         0.024
+avg_campaign_disc          ortalama kampanya indirimi         0.022
+disc_share                     indirimli sipariş payı         0.022
+city                                            şehir         0.021
+
+== Yön: özellik değeri ile SHAP katkısının sıra korelasyonu (+ = arttıkça risk artar) ==
+                     spearman                          aciklama
+bg_p_churn               1.00            BG/NBD churn olasılığı
+n_active_months         -0.69       alışveriş yapılan ay sayısı
+registration_days       -0.78                üyelikten beri gün
+recency_over_gap         0.93  kendi ritmine göre gecikme (kat)
+tenure_days              0.80              ilk alımdan beri gün
+bg_exp_12m              -0.74      BG/NBD 12 ayda beklenen alım
+any_optin               -0.65                     iletişim izni
+recency_days             0.94        son alımdan beri geçen gün
+gap_last_days           -0.82            son iki alım arası gün
+age                     -0.87                               yaş
+bg_p_alive              -0.58       BG/NBD aktif olma olasılığı
+gap_std_days             0.64   alım aralığı düzensizliği (gün)
+return_order_share       0.74          iade edilen sipariş payı
+city_has_store          -0.63               şehrinde mağaza var
+online_share             0.83               online sipariş payı
+return_amount_share      0.72            iade edilen tutar payı
+avg_campaign_disc        0.78        ortalama kampanya indirimi
+disc_share               0.79            indirimli sipariş payı
+avg_items               -0.42      sipariş başına ortalama adet
+gap_mean_days           -0.25        alımlar arası ortalama gün
+
+== ilk alınan kategori: ortalama SHAP katkısı ==
+                      mean   size
+deger                            
+knitwear            -0.070   3033
+casual              -0.064   2510
+tops                -0.063   9283
+accessories         -0.052   7521
+shirts              -0.045   6233
+denim               -0.037   7448
+outerwear           -0.036   3721
+shoes               -0.032   2453
+suits               -0.029   3704
+gourmet              0.009   6335
+scarves_accessories  0.010   9345
+wedding              0.019    910
+womenswear           0.021  12986
+home                 0.022   2980
+bags_shoes           0.036   6015
+menswear             0.045   4242
+sneakers             0.112  11281
+
+== kart segmenti: ortalama SHAP katkısı ==
+              mean   size
+deger                    
+exclusive   -0.070    960
+massclusive -0.058  13483
+mass         0.006  85557
+
+== Örnek müşteri açıklamaları (Platt sonrası risk; parantez = log-odds katkısı) ==
+
+124570 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 0.99 (+2.20); BG/NBD 12 ayda beklenen alım = 0.03 (+0.52); ilk alımdan beri gün = 1,931 (+0.52)
+   ↓ alışveriş yapılan ay sayısı = 18 (-0.19); üyelikten beri gün = 2,301 (-0.11); son 12 ay sipariş = 0 (-0.03)
+
+258210 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.38); ilk alımdan beri gün = 2,111 (+0.58); BG/NBD 12 ayda beklenen alım = 0.03 (+0.44)
+   ↓ alışveriş yapılan ay sayısı = 35 (-0.23); alım aralığı düzensizliği (gün) = 28.37 (-0.12); üyelikten beri gün = 2,302 (-0.11)
+
+192440 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.35); BG/NBD 12 ayda beklenen alım = 0.01 (+0.52); ilk alımdan beri gün = 2,065 (+0.50)
+   ↓ alışveriş yapılan ay sayısı = 20 (-0.14); üyelikten beri gün = 4,787 (-0.09); iletişim izni = evet (-0.07)
+
+288874 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.60); BG/NBD 12 ayda beklenen alım = 0.00 (+0.56); ilk alımdan beri gün = 2,119 (+0.46)
+   ↓ alışveriş yapılan ay sayısı = 29 (-0.18); yaş = 59.90 (-0.12); iletişim izni = evet (-0.06)
+
+379810 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.30); ilk alımdan beri gün = 1,574 (+0.62); BG/NBD 12 ayda beklenen alım = 0.01 (+0.51)
+   ↓ alışveriş yapılan ay sayısı = 14 (-0.11); üyelikten beri gün = 1,574 (-0.10); iletişim izni = evet (-0.07)
+
+421474 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.54); BG/NBD 12 ayda beklenen alım = 0.00 (+0.48); ilk alımdan beri gün = 1,232 (+0.47)
+   ↓ alışveriş yapılan ay sayısı = 15 (-0.16); üyelikten beri gün = 1,232 (-0.11); alım aralığı düzensizliği (gün) = 29.00 (-0.09)
+
+364516 AUR  risk %99
+   ↑ BG/NBD churn olasılığı = 1.00 (+2.50); BG/NBD 12 ayda beklenen alım = 0.01 (+0.49); ilk alımdan beri gün = 1,716 (+0.47)
+   ↓ üyelikten beri gün = 1,716 (-0.14); alışveriş yapılan ay sayısı = 21 (-0.07); toplam harcama (reel TL) = 1,752,557 (-0.07)
+
+552556 AUR  risk %46
+   ↑ üyelikten beri gün = 370 (+0.12); kendi ritmine göre gecikme (kat) = 3.42 (+0.10); ilk alınan kategori = womenswear (+0.07)
+   ↓ BG/NBD churn olasılığı = 0.41 (-0.36); alışveriş yapılan ay sayısı = 4 (-0.28); BG/NBD 12 ayda beklenen alım = 1.67 (-0.12)
+
+1619997 ATL  risk %53
+   ↑ ilk alımdan beri gün = 1,807 (+0.25); alım aralığı düzensizliği (gün) = 221 (+0.14); son alımdan beri geçen gün = 361 (+0.12)
+   ↓ BG/NBD churn olasılığı = 0.40 (-0.32); alışveriş yapılan ay sayısı = 7 (-0.12); üyelikten beri gün = 3,185 (-0.10)
+
+884022 RIV  risk %50
+   ↑ ilk alımdan beri gün = 2,022 (+0.26); ilk alınan kategori = sneakers (+0.17); alım aralığı düzensizliği (gün) = 504 (+0.15)
+   ↓ kendi ritmine göre gecikme (kat) = 0.24 (-0.25); BG/NBD churn olasılığı = 0.46 (-0.22); üyelikten beri gün = 5,732 (-0.11)
+
+585566 AUR  risk %60
+   ↑ alışveriş yapılan ay sayısı = 1 (+0.25); üyelikten beri gün = 179 (+0.23); BG/NBD churn olasılığı = 0.51 (+0.15)
+   ↓ BG/NBD 12 ayda beklenen alım = 0.66 (-0.10); iletişim izni = evet (-0.07); son 6 ay harcama (reel TL) = 31,781 (-0.04)
+
+1619535 ATL  risk %46
+   ↑ alışveriş yapılan ay sayısı = 1 (+0.17); BG/NBD churn olasılığı = 0.51 (+0.10); kendi ritmine göre gecikme (kat) = bilinmiyor (+0.06)
+   ↓ üyelikten beri gün = 2,574 (-0.32); BG/NBD 12 ayda beklenen alım = 0.69 (-0.07); iletişim izni = evet (-0.06)
+
+403754 AUR  risk %52
+   ↑ ilk alımdan beri gün = 1,381 (+0.37); son alımdan beri geçen gün = 338 (+0.12); iade edilen tutar payı = 0.38 (+0.07)
+   ↓ kendi ritmine göre gecikme (kat) = 0.65 (-0.21); üyelikten beri gün = 1,381 (-0.14); alışveriş yapılan ay sayısı = 3 (-0.13)
+
+1593801 ATL  risk %2
+   ↑ ilk alımdan beri gün = 2,096 (+0.07); toplam sipariş = 46 (+0.03); doğum günü ayında alım payı = 0.13 (+0.03)
+   ↓ BG/NBD churn olasılığı = 0.05 (-2.35); alışveriş yapılan ay sayısı = 36 (-0.35); son alımdan beri geçen gün = 20.00 (-0.34)
+
+499490 AUR  risk %2
+   ↑ son 6 ay sipariş = 8 (+0.08); önceki 12 ay sipariş = 16 (+0.08); yaş = 33.60 (+0.04)
+   ↓ BG/NBD churn olasılığı = 0.03 (-2.34); son alımdan beri geçen gün = 3.00 (-0.37); alışveriş yapılan ay sayısı = 18 (-0.31)
+
+212656 AUR  risk %2
+   ↑ son 24 ay sipariş = 34 (+0.17); ilk alımdan beri gün = 2,111 (+0.14); ilk alınan kategori = menswear (+0.07)
+   ↓ BG/NBD churn olasılığı = 0.02 (-2.41); son alımdan beri geçen gün = 2.00 (-0.38); alışveriş yapılan ay sayısı = 50 (-0.34)
+
+500462 AUR  risk %2
+   ↑ son 24 ay sipariş = 40 (+0.13); son 12 ay sipariş = 18 (+0.10); iade edilen tutar payı = 0.17 (+0.08)
+   ↓ BG/NBD churn olasılığı = 0.04 (-2.29); son alımdan beri geçen gün = 6.00 (-0.33); alışveriş yapılan ay sayısı = 19 (-0.32)
+
+347587 AUR  risk %3
+   ↑ ilk alımdan beri gün = 1,845 (+0.13); toplam sipariş = 38 (+0.07); son 12 ay sipariş = 10 (+0.05)
+   ↓ BG/NBD churn olasılığı = 0.06 (-2.22); alışveriş yapılan ay sayısı = 27 (-0.45); son alımdan beri geçen gün = 25.00 (-0.33)
+
+471373 AUR  risk %3
+   ↑ son 6 ay sipariş = 8 (+0.09); şehir = İzmir (+0.06); online sipariş payı = 0.62 (+0.04)
+   ↓ BG/NBD churn olasılığı = 0.06 (-2.17); son alımdan beri geçen gün = 20.00 (-0.36); alışveriş yapılan ay sayısı = 18 (-0.26)
+
+319761 AUR  risk %2
+   ↑ ilk alımdan beri gün = 2,041 (+0.20); ilk alınan kategori = bags_shoes (+0.07); toplam sipariş = 55 (+0.04)
+   ↓ BG/NBD churn olasılığı = 0.03 (-2.45); alışveriş yapılan ay sayısı = 35 (-0.40); son alımdan beri geçen gün = 4.00 (-0.37)
